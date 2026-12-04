@@ -7,7 +7,7 @@ popular speed tip. Done the usual way, by swapping the codec and keeping the bit
 VideoToolbox needs more bits than libx264 for the same picture, and how many more depends on your machine and your
 footage. nodrop measures that on your own videos and only switches when the result scores at least as high.
 
-Measured on an M3 Max, with VMAF (0–100, how close a video looks to the original) against a near-lossless reference:
+Measured on an Apple Silicon Mac, with VMAF (0–100, how close a video looks to the original) against a near-lossless reference:
 
 | 60s motion-graphics render, 1080p30 | VMAF |
 |---|---|
@@ -18,7 +18,7 @@ Measured on an M3 Max, with VMAF (0–100, how close a video looks to the origin
 ## Results
 
 Calibrated on two near-lossless 1080p masters against `-c:v libx264 -preset slow -crf 18 -profile:v high`, then each
-master encoded in full, once with that setting and once through `nodrop ffmpeg` (M3 Max):
+master encoded in full, once with that setting and once through `nodrop ffmpeg` on an Apple Silicon Mac:
 
 | Video | libx264 | nodrop (VideoToolbox `-q:v 80`) | VMAF libx264 → nodrop |
 |---|---|---|---|
