@@ -15,6 +15,19 @@ Measured on an M3 Max, with VMAF (0–100, how close a video looks to the origin
 | VideoToolbox, 10 Mbps | 96.63 |
 | VideoToolbox, 30 Mbps | 97.32 |
 
+## Results
+
+Calibrated on two near-lossless 1080p masters against `-c:v libx264 -preset slow -crf 18 -profile:v high`, then each
+master encoded in full, once with that setting and once through `nodrop ffmpeg` (M3 Max):
+
+| Video | libx264 | nodrop (VideoToolbox `-q:v 80`) | VMAF libx264 → nodrop |
+|---|---|---|---|
+| 60s motion graphics | 27.8s, 44 MB | 5.8s, 50 MB | 96.95 → 97.24 |
+| 15s talking head | 4.2s, 5.4 MB | 1.5s, 13 MB | 95.97 → 96.19 |
+
+4.8x and 2.8x faster, with quality up on both. Files get bigger, slightly for graphics and 2.4x for camera footage.
+That's what it costs to keep quality from dropping.
+
 ## What's in it
 
 - `nodrop calibrate`: takes a few short samples of a video, encodes them with your current settings and a range of
