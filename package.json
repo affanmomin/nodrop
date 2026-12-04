@@ -1,0 +1,11 @@
+{
+  "name": "nodrop",
+  "version": "0.1.0",
+  "description": "Faster video encodes that never look worse: calibrate hardware encoding against your own content with VMAF.",
+  "type": "module",
+  "bin": { "nodrop": "bin/nodrop.js" },
+  "files": ["bin", "src", "skills"],
+  "engines": { "node": ">=18.3" },
+  "scripts": { "test": "node --test" },
+  "license": "MIT"
+}
